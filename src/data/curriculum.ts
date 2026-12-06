@@ -41,6 +41,26 @@ export const STAGES: Stage[] = [
     icon: 'Sparkles',
     sectionIds: ['particles-topic-subject', 'particles-object-location', 'polite-conjugation'],
   },
+  {
+    id: 'stage-5',
+    stageNumber: 5,
+    title: 'Intermediate: Time, Connectors & Everyday Fluency',
+    subtitle: 'Past, future, linking ideas, and expressing wants/abilities',
+    description: 'Step beyond the present moment: talk about yesterday and tomorrow, connect sentences with "and / but / because", and say what you want or can do.',
+    accentColor: 'sky',
+    icon: 'Compass',
+    sectionIds: ['tenses-past-future', 'connectors-and-reasons', 'abilities-and-desires'],
+  },
+  {
+    id: 'stage-6',
+    stageNumber: 6,
+    title: 'Advanced: Honorifics, Nuance & Native Flow',
+    subtitle: 'Respectful speech, indirect quoting, and soft opinions',
+    description: 'Speak with true cultural grace using -(으)시- honorifics, share stories with indirect quotes (-다고 하다), and sound natural with -(으)ㄴ 것 같다.',
+    accentColor: 'rose',
+    icon: 'Crown',
+    sectionIds: ['honorifics-and-respect', 'indirect-quotes-nuance'],
+  },
 ];
 
 export const SECTIONS_DATA: Record<string, SectionContent> = {
@@ -1689,6 +1709,415 @@ export const SECTIONS_DATA: Record<string, SectionContent> = {
         targetRomanization: 'gam-sa-ham-ni-da',
         targetEnglish: 'Thank you!',
         explanation: 'Say "gahm-sah-hahm-nee-dah" clearly!'
+      }
+    ]
+  },
+
+  'tenses-past-future': {
+    id: 'tenses-past-future',
+    stageId: 'stage-5',
+    title: 'Past & Future Tenses (-았/었- & -(으)ㄹ 거예요)',
+    koreanTitle: '과거와 미래 시제 (Past & Future)',
+    icon: 'Clock',
+    estimatedMinutes: 15,
+    fiveYearOldSummary: 'Yesterday is already in your memory pocket (-았어요/었어요)! Tomorrow is a shiny plan waiting to happen (-(으)ㄹ 거예요)!',
+    detailedGuide: [
+      'Past tense simply swaps the polite "-요" ending for "-ㅆ어요": 가요 -> 갔어요 (went), 먹어요 -> 먹었어요 (ate), 해요 -> 했어요 (did).',
+      'Future tense attaches "-(으)ㄹ 거예요" to the verb stem: 가다 -> 갈 거예요 (will go), 먹다 -> 먹을 거예요 (will eat).',
+      'Time words like 어제 (yesterday), 오늘 (today), and 내일 (tomorrow) sit near the start of the sentence!'
+    ],
+    vocab: [
+      { id: 't-eoje', korean: '어제', romanization: 'eo-je', english: 'Yesterday', emoji: '⏪', audioText: '어제', category: 'Time' },
+      { id: 't-oneul', korean: '오늘', romanization: 'o-neul', english: 'Today', emoji: '📍', audioText: '오늘', category: 'Time' },
+      { id: 't-naeil', korean: '내일', romanization: 'nae-il', english: 'Tomorrow', emoji: '⏩', audioText: '내일', category: 'Time' },
+      { id: 't-meogeosseo', korean: '먹었어요', romanization: 'meog-eoss-eo-yo', english: 'Ate (Past)', emoji: '😋', audioText: '먹었어요', category: 'Verb' },
+      { id: 't-galgeoyeyo', korean: '갈 거예요', romanization: 'gal geo-ye-yo', english: 'Will go (Future)', emoji: '🚀', audioText: '갈 거예요', category: 'Verb' },
+      { id: 't-haesseoyo', korean: '했어요', romanization: 'haess-eo-yo', english: 'Did (Past)', emoji: '✅', audioText: '했어요', category: 'Verb' }
+    ],
+    sentences: [
+      {
+        id: 's-tf-1',
+        korean: '어제 사과를 먹었어요.',
+        romanization: 'eo-je sa-gwa-reul meog-eoss-eo-yo',
+        english: 'Yesterday, I ate an apple.',
+        literalBreakdown: [
+          { korean: '어제', romanization: 'eo-je', literal: 'yesterday', partOfSpeech: 'other' },
+          { korean: '사과', romanization: 'sa-gwa', literal: 'apple', partOfSpeech: 'object' },
+          { korean: '를', romanization: 'reul', literal: '[Object tag]', partOfSpeech: 'particle' },
+          { korean: '먹었어요', romanization: 'meog-eoss-eo-yo', literal: 'ate [past polite]', partOfSpeech: 'verb' }
+        ],
+        explanation: 'The double ㅆ in 먹었어요 signals that the action is already finished!'
+      },
+      {
+        id: 's-tf-2',
+        korean: '내일 공원에 갈 거예요.',
+        romanization: 'nae-il gong-won-e gal geo-ye-yo',
+        english: 'Tomorrow, I will go to the park.',
+        literalBreakdown: [
+          { korean: '내일', romanization: 'nae-il', literal: 'tomorrow', partOfSpeech: 'other' },
+          { korean: '공원', romanization: 'gong-won', literal: 'park', partOfSpeech: 'noun' },
+          { korean: '에', romanization: 'e', literal: 'to', partOfSpeech: 'particle' },
+          { korean: '갈 거예요', romanization: 'gal geo-ye-yo', literal: 'will go [future]', partOfSpeech: 'verb' }
+        ],
+        explanation: '가다 + ㄹ 거예요 = 갈 거예요 (will go).'
+      }
+    ],
+    grammarCards: [
+      {
+        id: 'g-past-ss',
+        title: 'The Double-ㅆ Past Stamp',
+        badge: 'Time Travel #1',
+        kidSummary: 'Take your polite present verb, drop "-요", and stamp a double "ㅆ" in the basement—then put "-어요" back on!',
+        ruleExplanation: 'Present: 먹어요 -> stem 먹어 + ㅆ어요 = 먹었어요. Present: 봐요 -> stem 봐 + ㅆ어요 = 봤어요.',
+        dos: [
+          { korean: '갔어요', romanization: 'gass-eo-yo', english: 'Went', why: '가 + ㅆ어요' },
+          { korean: '봤어요', romanization: 'bwass-eo-yo', english: 'Saw / Watched', why: '봐 + ㅆ어요' }
+        ],
+        donts: [
+          { korean: '어제 가요', romanization: 'eo-je ga-yo', wrongEnglish: 'Yesterday I go', explanation: 'Match "어제" (yesterday) with past tense 갔어요!' }
+        ]
+      }
+    ],
+    exercises: [
+      {
+        id: 'ex-tf-1',
+        type: 'listen-select',
+        sectionId: 'tenses-past-future',
+        prompt: 'Listen and select the past-tense phrase "I ate":',
+        audioTarget: '먹었어요',
+        targetKorean: '먹었어요',
+        targetEnglish: 'Ate',
+        options: ['먹어요', '먹었어요', '먹을 거예요', '가요'],
+        correctAnswer: '먹었어요',
+        explanation: '먹었어요 has the past-tense ㅆ stamp!'
+      },
+      {
+        id: 'ex-tf-2',
+        type: 'sentence-unscramble',
+        sectionId: 'tenses-past-future',
+        prompt: 'Build: "Tomorrow, I will go to the park."',
+        targetKorean: '내일 공원에 갈 거예요.',
+        targetEnglish: 'Tomorrow, I will go to the park.',
+        jumbledTokens: [
+          { id: 'tf3', text: '갈 거예요.' },
+          { id: 'tf1', text: '내일' },
+          { id: 'tf2', text: '공원에' }
+        ],
+        correctTokenOrder: ['tf1', 'tf2', 'tf3'],
+        correctAnswer: '내일 공원에 갈 거예요.',
+        explanation: 'Time (내일) -> Place (공원에) -> Future Verb (갈 거예요)!'
+      },
+      {
+        id: 'ex-tf-3',
+        type: 'speaking-test',
+        sectionId: 'tenses-past-future',
+        prompt: 'Say "I will go" (갈 거예요) into your microphone:',
+        targetKorean: '갈 거예요',
+        targetRomanization: 'gal geo-ye-yo',
+        targetEnglish: 'Will go',
+        explanation: 'Say "gal geo-ye-yo" clearly!'
+      }
+    ]
+  },
+
+  'connectors-and-reasons': {
+    id: 'connectors-and-reasons',
+    stageId: 'stage-5',
+    title: 'Connecting Thoughts (-고, -지만, -아/어서)',
+    koreanTitle: '문장 연결하기 (And, But, Because)',
+    icon: 'Link',
+    estimatedMinutes: 14,
+    fiveYearOldSummary: 'Instead of speaking in tiny choppy baby sentences, glue two ideas together with "-고" (and), "-지만" (but), or "-아/어서" (because)!',
+    detailedGuide: [
+      '-고 (and / and then): Attach directly to a verb/adjective stem. 맛있고 싸요 = It is delicious AND cheap!',
+      '-지만 (but / however): Attach to a stem to show contrast. 비싸지만 맛있어요 = It is expensive, BUT delicious!',
+      '-아/어서 (because / so): Explains the reason why. 배고파서 밥을 먹어요 = Because I am hungry, I eat.'
+    ],
+    vocab: [
+      { id: 'cn-masisseo', korean: '맛있어요', romanization: 'mas-iss-eo-yo', english: 'Delicious', emoji: '🤤', audioText: '맛있어요', category: 'Adjective' },
+      { id: 'cn-bissayo', korean: '비싸요', romanization: 'bi-ssa-yo', english: 'Expensive', emoji: '💸', audioText: '비싸요', category: 'Adjective' },
+      { id: 'cn-ssayo', korean: '싸요', romanization: 'ssa-yo', english: 'Cheap / Inexpensive', emoji: '🏷️', audioText: '싸요', category: 'Adjective' },
+      { id: 'cn-baegopa', korean: '배고파서', romanization: 'bae-go-pa-seo', english: 'Because I am hungry', emoji: '🍽️', audioText: '배고파서', category: 'Connector' }
+    ],
+    sentences: [
+      {
+        id: 's-cn-1',
+        korean: '사과가 크고 맛있어요.',
+        romanization: 'sa-gwa-ga keu-go mas-iss-eo-yo',
+        english: 'The apple is big and delicious.',
+        literalBreakdown: [
+          { korean: '사과', romanization: 'sa-gwa', literal: 'apple', partOfSpeech: 'subject' },
+          { korean: '가', romanization: 'ga', literal: '[Subject tag]', partOfSpeech: 'particle' },
+          { korean: '크고', romanization: 'keu-go', literal: 'is big AND', partOfSpeech: 'adjective' },
+          { korean: '맛있어요', romanization: 'mas-iss-eo-yo', literal: 'is delicious', partOfSpeech: 'adjective' }
+        ],
+        explanation: '"-고" glues 크다 (big) and 맛있어요 (delicious) together smoothly!'
+      }
+    ],
+    grammarCards: [
+      {
+        id: 'g-connectors-3',
+        title: 'The 3 Super Glue Endings',
+        badge: 'Sentence Glue',
+        kidSummary: 'Use "-고" to list things (and), "-지만" to flip the surprise (but), and "-아/어서" to give your excuse (because)!',
+        ruleExplanation: 'All three attach directly to the verb/adjective stem before the final polite ending.',
+        dos: [
+          { korean: '비싸지만 맛있어요', romanization: 'bi-ssa-ji-man mas-iss-eo-yo', english: 'Expensive, but delicious', why: '-지만 shows contrast' },
+          { korean: '배고파서 먹어요', romanization: 'bae-go-pa-seo meog-eo-yo', english: 'Because I\'m hungry, I eat', why: '-아서 gives the reason' }
+        ],
+        donts: [
+          { korean: '먹었어요서', romanization: '-', wrongEnglish: 'Past tense before -아/어서', explanation: 'Never put past tense -았/었- before -아/어서! The final verb carries the tense.' }
+        ]
+      }
+    ],
+    exercises: [
+      {
+        id: 'ex-cn-1',
+        type: 'listen-select',
+        sectionId: 'connectors-and-reasons',
+        prompt: 'Listen and select "The apple is big and delicious":',
+        audioTarget: '사과가 크고 맛있어요.',
+        targetKorean: '사과가 크고 맛있어요.',
+        targetEnglish: 'The apple is big and delicious.',
+        options: ['사과가 크고 맛있어요.', '사과가 비싸지만 싸요.', '배고파서 자요.', '사과가 작아요.'],
+        correctAnswer: '사과가 크고 맛있어요.',
+        explanation: '크고 맛있어요 = big and delicious!'
+      },
+      {
+        id: 'ex-cn-2',
+        type: 'dictation',
+        sectionId: 'connectors-and-reasons',
+        prompt: 'Type the Korean word for "Delicious" (맛있어요):',
+        audioTarget: '맛있어요',
+        targetKorean: '맛있어요',
+        targetEnglish: 'Delicious',
+        correctAnswer: '맛있어요',
+        explanation: '맛있어요 (mas-iss-eo-yo) means delicious!'
+      }
+    ]
+  },
+
+  'abilities-and-desires': {
+    id: 'abilities-and-desires',
+    stageId: 'stage-5',
+    title: 'Wants, Cans & Musts (-고 싶다, -(으)ㄹ 수 있다)',
+    koreanTitle: '희망과 능력 (Want to / Can)',
+    icon: 'Star',
+    estimatedMinutes: 14,
+    fiveYearOldSummary: 'Tell people what you dream of doing (-고 싶어요 = I want to!), what superpowers you have (-(으)ㄹ 수 있어요 = I can!), and what you cannot do!',
+    detailedGuide: [
+      '-고 싶어요 (I want to...): Attach to any action verb stem. 먹고 싶어요 = I want to eat!',
+      '-(으)ㄹ 수 있어요 (I can...): 갈 수 있어요 = I can go. Use 없어요 for "cannot": 갈 수 없어요.',
+      '못 (cannot): A super short shortcut! Just put 못 right before the verb: 못 가요 = I can\'t go.'
+    ],
+    vocab: [
+      { id: 'ab-sipeoyo', korean: '먹고 싶어요', romanization: 'meog-go sip-eo-yo', english: 'I want to eat', emoji: '🍕', audioText: '먹고 싶어요', category: 'Expression' },
+      { id: 'ab-suisseo', korean: '할 수 있어요', romanization: 'hal su iss-eo-yo', english: 'I can do it!', emoji: '💪', audioText: '할 수 있어요', category: 'Expression' },
+      { id: 'ab-mot', korean: '못 가요', romanization: 'mot ga-yo', english: 'I cannot go', emoji: '🚫', audioText: '못 가요', category: 'Expression' }
+    ],
+    sentences: [
+      {
+        id: 's-ab-1',
+        korean: '한국어 책을 읽고 싶어요.',
+        romanization: 'han-gug-eo chaeg-eul ilg-go sip-eo-yo',
+        english: 'I want to read a Korean book.',
+        literalBreakdown: [
+          { korean: '한국어', romanization: 'han-gug-eo', literal: 'Korean language', partOfSpeech: 'noun' },
+          { korean: '책', romanization: 'chaek', literal: 'book', partOfSpeech: 'object' },
+          { korean: '을', romanization: 'eul', literal: '[Object tag]', partOfSpeech: 'particle' },
+          { korean: '읽고 싶어요', romanization: 'ilg-go sip-eo-yo', literal: 'want to read', partOfSpeech: 'verb' }
+        ],
+        explanation: '읽다 (to read) + -고 싶어요 = 읽고 싶어요 (want to read).'
+      }
+    ],
+    grammarCards: [
+      {
+        id: 'g-want-can',
+        title: 'Expressing Wishes (-고 싶어요) & Ability',
+        badge: 'Fluency Booster',
+        kidSummary: 'Stick "-고 싶어요" onto any action to turn it into a wish! Stick "할 수 있어요" to cheer "I can do it!"',
+        ruleExplanation: 'Use -고 싶어요 for first-person wishes ("I want to..."). For third-person ("He wants to..."), Korean uses -고 싶어해요.',
+        dos: [
+          { korean: '자고 싶어요', romanization: 'ja-go sip-eo-yo', english: 'I want to sleep', why: 'Verb stem 자 + 고 싶어요' },
+          { korean: '할 수 있어요', romanization: 'hal su iss-eo-yo', english: 'I can do it', why: '하 + ㄹ 수 있어요' }
+        ],
+        donts: [
+          { korean: '친구가 자고 싶어요', romanization: '-', wrongEnglish: 'My friend wants to sleep', explanation: 'For someone else, use 자고 싶어해요!' }
+        ]
+      }
+    ],
+    exercises: [
+      {
+        id: 'ex-ab-1',
+        type: 'listen-select',
+        sectionId: 'abilities-and-desires',
+        prompt: 'Listen and select "I can do it!":',
+        audioTarget: '할 수 있어요',
+        targetKorean: '할 수 있어요',
+        targetEnglish: 'I can do it!',
+        options: ['먹고 싶어요', '할 수 있어요', '못 가요', '자고 싶어요'],
+        correctAnswer: '할 수 있어요',
+        explanation: '할 수 있어요 (hal su iss-eo-yo) means "I can do it!"'
+      },
+      {
+        id: 'ex-ab-2',
+        type: 'speaking-test',
+        sectionId: 'abilities-and-desires',
+        prompt: 'Say "I want to eat" (먹고 싶어요):',
+        targetKorean: '먹고 싶어요',
+        targetRomanization: 'meog-go sip-eo-yo',
+        targetEnglish: 'I want to eat',
+        explanation: 'Say "meog-go sip-eo-yo" clearly!'
+      }
+    ]
+  },
+
+  'honorifics-and-respect': {
+    id: 'honorifics-and-respect',
+    stageId: 'stage-6',
+    title: 'Honorifics & Respect (-(으)시-, 께서, 드리다)',
+    koreanTitle: '존댓말과 높임말 (Honorifics)',
+    icon: 'Crown',
+    estimatedMinutes: 16,
+    fiveYearOldSummary: 'When talking about Grandma, Grandpa, or your Teacher, Korean puts a royal crown "-(으)시-" on the verb to show extra love and respect!',
+    detailedGuide: [
+      'Subject Honorific -(으)시-: Add 시 (after vowel) or 으시 (after consonant) to the verb when the SUBJECT is someone you respect: 가다 -> 가세요 (goes respectfully).',
+      'Special Honorific Verbs: 먹다 (eat) -> 드시다 / 잡수시다; 자다 (sleep) -> 주무시다; 있다 (be/have) -> 계시다.',
+      '께서 replaces 이/가 for respected elders: 할머니께서 오셨어요 (Grandmother arrived).'
+    ],
+    vocab: [
+      { id: 'hn-halmeoni', korean: '할머니', romanization: 'hal-meo-ni', english: 'Grandmother', emoji: '👵', audioText: '할머니', category: 'Family' },
+      { id: 'hn-deuseyo', korean: '드세요', romanization: 'deu-se-yo', english: 'Eat / Drink (Honorific)', emoji: '🍵', audioText: '드세요', category: 'Honorific' },
+      { id: 'hn-jumuseyo', korean: '주무세요', romanization: 'ju-mu-se-yo', english: 'Sleep (Honorific)', emoji: '🛏️', audioText: '주무세요', category: 'Honorific' },
+      { id: 'hn-gyeseyo', korean: '계세요', romanization: 'gye-se-yo', english: 'Is present / stays (Honorific)', emoji: '🏠', audioText: '계세요', category: 'Honorific' }
+    ],
+    sentences: [
+      {
+        id: 's-hn-1',
+        korean: '할머니께서 사과를 드세요.',
+        romanization: 'hal-meo-ni-kke-seo sa-gwa-reul deu-se-yo',
+        english: 'Grandmother is eating an apple.',
+        literalBreakdown: [
+          { korean: '할머니', romanization: 'hal-meo-ni', literal: 'Grandmother', partOfSpeech: 'subject' },
+          { korean: '께서', romanization: 'kke-seo', literal: '[Honorific subject]', partOfSpeech: 'particle' },
+          { korean: '사과', romanization: 'sa-gwa', literal: 'apple', partOfSpeech: 'object' },
+          { korean: '를', romanization: 'reul', literal: '[Object tag]', partOfSpeech: 'particle' },
+          { korean: '드세요', romanization: 'deu-se-yo', literal: 'eats [honorific]', partOfSpeech: 'verb' }
+        ],
+        explanation: 'Both 께서 and 드세요 elevate the sentence with warm respect for Grandmother.'
+      }
+    ],
+    grammarCards: [
+      {
+        id: 'g-honorific-crown',
+        title: 'Never Put the Honorific Crown on Yourself!',
+        badge: 'Golden Respect Rule',
+        kidSummary: 'The royal crown "-(으)시-" is a gift you give to others—never wear it yourself!',
+        ruleExplanation: 'Use -(으)시- and honorific verbs (드시다, 주무시다) only for other respected people, never for yourself.',
+        dos: [
+          { korean: '선생님, 안녕히 주무세요.', romanization: 'seon-saeng-nim, an-nyeong-hi ju-mu-se-yo', english: 'Teacher, sleep well.', why: 'Honoring the teacher' }
+        ],
+        donts: [
+          { korean: '저는 사과를 드세요.', romanization: '-', wrongEnglish: 'I eat an apple (honorific)', explanation: 'Never use 드세요 for yourself (저); say 먹어요!' }
+        ]
+      }
+    ],
+    exercises: [
+      {
+        id: 'ex-hn-1',
+        type: 'listen-select',
+        sectionId: 'honorifics-and-respect',
+        prompt: 'Choose the honorific verb for "to eat" when speaking about Grandmother:',
+        audioTarget: '드세요',
+        targetKorean: '드세요',
+        targetEnglish: 'Eats (Honorific)',
+        options: ['먹어요', '드세요', '주무세요', '가요'],
+        correctAnswer: '드세요',
+        explanation: '드시다 (드세요) is the respectful honorific verb for eating!'
+      },
+      {
+        id: 'ex-hn-2',
+        type: 'speaking-test',
+        sectionId: 'honorifics-and-respect',
+        prompt: 'Say "Grandmother" (할머니) into your microphone:',
+        targetKorean: '할머니',
+        targetRomanization: 'hal-meo-ni',
+        targetEnglish: 'Grandmother',
+        explanation: 'Say "hal-meo-ni" clearly!'
+      }
+    ]
+  },
+
+  'indirect-quotes-nuance': {
+    id: 'indirect-quotes-nuance',
+    stageId: 'stage-6',
+    title: 'Quoting & Native Nuance (-다고 하다, -(으)ㄴ 것 같다)',
+    koreanTitle: '간접 화법과 추측 (Quoting & Nuance)',
+    icon: 'MessageCircle',
+    estimatedMinutes: 16,
+    fiveYearOldSummary: 'Share what someone else told you ("Mom said it\'s yummy!") and soften your guesses ("I think it\'s going to rain!") just like a native speaker.',
+    detailedGuide: [
+      '-다고 해요 (Someone says that...): Used to quote statements. 맛있다고 해요 = They say it is delicious.',
+      '-(으)ㄴ/는 것 같아요 (It seems like / I think...): The #1 most common native softener! 비가 오는 것 같아요 = It looks like it\'s raining.',
+      '-거든요 (You see / Because...): Adds a friendly "by the way, here\'s why" nuance.'
+    ],
+    vocab: [
+      { id: 'iq-gatayo', korean: '것 같아요', romanization: 'geot gat-a-yo', english: 'It seems like / I think', emoji: '🤔', audioText: '것 같아요', category: 'Nuance' },
+      { id: 'iq-dagohaeyo', korean: '다고 해요', romanization: 'da-go hae-yo', english: 'They say that...', emoji: '💬', audioText: '다고 해요', category: 'Quoting' },
+      { id: 'iq-geodeunyo', korean: '거든요', romanization: 'geo-deun-yo', english: 'Because / You see...', emoji: '💡', audioText: '거든요', category: 'Nuance' }
+    ],
+    sentences: [
+      {
+        id: 's-iq-1',
+        korean: '친구가 한국어가 재미있다고 해요.',
+        romanization: 'chin-gu-ga han-gug-eo-ga jae-mi-iss-da-go hae-yo',
+        english: 'My friend says that Korean is fun.',
+        literalBreakdown: [
+          { korean: '친구', romanization: 'chin-gu', literal: 'friend', partOfSpeech: 'subject' },
+          { korean: '가', romanization: 'ga', literal: '[Subject tag]', partOfSpeech: 'particle' },
+          { korean: '한국어가', romanization: 'han-gug-eo-ga', literal: 'Korean [subject]', partOfSpeech: 'subject' },
+          { korean: '재미있다고 해요', romanization: 'jae-mi-iss-da-go hae-yo', literal: 'says that it is fun', partOfSpeech: 'verb' }
+        ],
+        explanation: '재미있다 + -고 해요 quotes your friend\'s opinion naturally!'
+      }
+    ],
+    grammarCards: [
+      {
+        id: 'g-soft-opinion',
+        title: 'Sounding Natural with "-(으)ㄴ/는 것 같아요"',
+        badge: 'Native Secret',
+        kidSummary: 'Instead of sounding too bossy, add "것 같아요" (it seems like) at the end to sound polite, thoughtful, and 100% native!',
+        ruleExplanation: 'Use -는 것 같아요 for present verbs (오는 것 같아요), -(으)ㄴ 것 같아요 for adjectives/past (좋은 것 같아요), and -(으)ㄹ 것 같아요 for future guesses (갈 것 같아요).',
+        dos: [
+          { korean: '좋은 것 같아요.', romanization: 'jo-eun geot gat-a-yo', english: 'I think it\'s good.', why: 'Polite, natural softener' }
+        ],
+        donts: [
+          { korean: '좋다 것 같아요', romanization: '-', wrongEnglish: 'Missing -(으)ㄴ modifier', explanation: 'Always attach -(으)ㄴ to adjectives before 것 같아요!' }
+        ]
+      }
+    ],
+    exercises: [
+      {
+        id: 'ex-iq-1',
+        type: 'listen-select',
+        sectionId: 'indirect-quotes-nuance',
+        prompt: 'Listen and select "I think it\'s good":',
+        audioTarget: '좋은 것 같아요.',
+        targetKorean: '좋은 것 같아요.',
+        targetEnglish: 'I think it\'s good.',
+        options: ['좋은 것 같아요.', '먹고 싶어요.', '할머니께서 드세요.', '어제 갔어요.'],
+        correctAnswer: '좋은 것 같아요.',
+        explanation: '좋은 것 같아요 = I think it\'s good / It seems good!'
+      },
+      {
+        id: 'ex-iq-2',
+        type: 'speaking-test',
+        sectionId: 'indirect-quotes-nuance',
+        prompt: 'Say "I think it\'s good" (좋은 것 같아요):',
+        targetKorean: '좋은 것 같아요',
+        targetRomanization: 'jo-eun geot gat-a-yo',
+        targetEnglish: 'I think it\'s good',
+        explanation: 'Say "jo-eun geot gat-ah-yo" smoothly!'
       }
     ]
   }
