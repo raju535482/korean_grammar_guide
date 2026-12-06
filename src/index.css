@@ -21,8 +21,8 @@
   --theme-hero-from: #f43f5e;
   --theme-hero-via: #ec4899;
   --theme-hero-to: #e11d48;
-  --theme-banner-bg: rgba(255, 228, 230, 0.7);
-  --theme-banner-border: rgba(254, 205, 211, 0.8);
+  --theme-banner-bg: rgba(255, 228, 230, 0.75);
+  --theme-banner-border: rgba(254, 205, 211, 0.85);
 }
 
 [data-theme="matcha"] {
@@ -32,8 +32,8 @@
   --theme-hero-from: #10b981;
   --theme-hero-via: #14b8a6;
   --theme-hero-to: #059669;
-  --theme-banner-bg: rgba(209, 250, 229, 0.65);
-  --theme-banner-border: rgba(167, 243, 208, 0.8);
+  --theme-banner-bg: rgba(209, 250, 229, 0.7);
+  --theme-banner-border: rgba(167, 243, 208, 0.85);
 }
 
 [data-theme="ocean"] {
@@ -43,8 +43,8 @@
   --theme-hero-from: #0ea5e9;
   --theme-hero-via: #6366f1;
   --theme-hero-to: #0284c7;
-  --theme-banner-bg: rgba(224, 242, 254, 0.7);
-  --theme-banner-border: rgba(186, 230, 253, 0.8);
+  --theme-banner-bg: rgba(224, 242, 254, 0.75);
+  --theme-banner-border: rgba(186, 230, 253, 0.85);
 }
 
 [data-theme="midnight"] {
@@ -57,6 +57,87 @@
   --theme-banner-bg: rgba(30, 41, 59, 0.85);
   --theme-banner-border: rgba(51, 65, 85, 0.9);
 }
+
+/* ==========================================================================
+   THEME ACCENT OVERRIDES
+   Makes every card, badge, button, progress bar, and callout adopt the theme
+   ========================================================================== */
+
+/* Seoul Blossom (Sakura) */
+[data-theme="sakura"] .bg-amber-500 { background-color: #f43f5e !important; }
+[data-theme="sakura"] .hover\:bg-amber-600:hover { background-color: #e11d48 !important; }
+[data-theme="sakura"] .bg-amber-100 { background-color: #ffe4e6 !important; }
+[data-theme="sakura"] .bg-amber-50,
+[data-theme="sakura"] .bg-amber-50\/70,
+[data-theme="sakura"] .bg-amber-50\/80,
+[data-theme="sakura"] .bg-amber-50\/40 { background-color: rgba(255, 241, 242, 0.85) !important; }
+[data-theme="sakura"] .text-amber-600,
+[data-theme="sakura"] .text-amber-700,
+[data-theme="sakura"] .text-amber-800,
+[data-theme="sakura"] .text-amber-900,
+[data-theme="sakura"] .text-amber-950 { color: #be123c !important; }
+[data-theme="sakura"] .border-amber-200,
+[data-theme="sakura"] .border-amber-300,
+[data-theme="sakura"] .border-amber-400 { border-color: #fda4af !important; }
+[data-theme="sakura"] .from-amber-500 { --tw-gradient-from: #f43f5e !important; }
+[data-theme="sakura"] .to-orange-400 { --tw-gradient-to: #ec4899 !important; }
+
+/* Matcha Garden */
+[data-theme="matcha"] .bg-amber-500 { background-color: #10b981 !important; }
+[data-theme="matcha"] .hover\:bg-amber-600:hover { background-color: #059669 !important; }
+[data-theme="matcha"] .bg-amber-100 { background-color: #d1fae5 !important; }
+[data-theme="matcha"] .bg-amber-50,
+[data-theme="matcha"] .bg-amber-50\/70,
+[data-theme="matcha"] .bg-amber-50\/80,
+[data-theme="matcha"] .bg-amber-50\/40 { background-color: rgba(236, 253, 245, 0.85) !important; }
+[data-theme="matcha"] .text-amber-600,
+[data-theme="matcha"] .text-amber-700,
+[data-theme="matcha"] .text-amber-800,
+[data-theme="matcha"] .text-amber-900,
+[data-theme="matcha"] .text-amber-950 { color: #047857 !important; }
+[data-theme="matcha"] .border-amber-200,
+[data-theme="matcha"] .border-amber-300,
+[data-theme="matcha"] .border-amber-400 { border-color: #6ee7b7 !important; }
+[data-theme="matcha"] .from-amber-500 { --tw-gradient-from: #10b981 !important; }
+[data-theme="matcha"] .to-orange-400 { --tw-gradient-to: #14b8a6 !important; }
+
+/* Jeju Ocean */
+[data-theme="ocean"] .bg-amber-500 { background-color: #0ea5e9 !important; }
+[data-theme="ocean"] .hover\:bg-amber-600:hover { background-color: #0284c7 !important; }
+[data-theme="ocean"] .bg-amber-100 { background-color: #e0f2fe !important; }
+[data-theme="ocean"] .bg-amber-50,
+[data-theme="ocean"] .bg-amber-50\/70,
+[data-theme="ocean"] .bg-amber-50\/80,
+[data-theme="ocean"] .bg-amber-50\/40 { background-color: rgba(240, 249, 255, 0.9) !important; }
+[data-theme="ocean"] .text-amber-600,
+[data-theme="ocean"] .text-amber-700,
+[data-theme="ocean"] .text-amber-800,
+[data-theme="ocean"] .text-amber-900,
+[data-theme="ocean"] .text-amber-950 { color: #0369a1 !important; }
+[data-theme="ocean"] .border-amber-200,
+[data-theme="ocean"] .border-amber-300,
+[data-theme="ocean"] .border-amber-400 { border-color: #7dd3fc !important; }
+[data-theme="ocean"] .from-amber-500 { --tw-gradient-from: #0ea5e9 !important; }
+[data-theme="ocean"] .to-orange-400 { --tw-gradient-to: #6366f1 !important; }
+
+/* Midnight Neon */
+[data-theme="midnight"] .bg-amber-500 { background-color: #8b5cf6 !important; }
+[data-theme="midnight"] .hover\:bg-amber-600:hover { background-color: #7c3aed !important; }
+[data-theme="midnight"] .bg-amber-100 { background-color: rgba(139, 92, 246, 0.2) !important; }
+[data-theme="midnight"] .bg-amber-50,
+[data-theme="midnight"] .bg-amber-50\/70,
+[data-theme="midnight"] .bg-amber-50\/80,
+[data-theme="midnight"] .bg-amber-50\/40 { background-color: rgba(30, 41, 59, 0.75) !important; }
+[data-theme="midnight"] .text-amber-600,
+[data-theme="midnight"] .text-amber-700,
+[data-theme="midnight"] .text-amber-800,
+[data-theme="midnight"] .text-amber-900,
+[data-theme="midnight"] .text-amber-950 { color: #c4b5fd !important; }
+[data-theme="midnight"] .border-amber-200,
+[data-theme="midnight"] .border-amber-300,
+[data-theme="midnight"] .border-amber-400 { border-color: rgba(139, 92, 246, 0.45) !important; }
+[data-theme="midnight"] .from-amber-500 { --tw-gradient-from: #6366f1 !important; }
+[data-theme="midnight"] .to-orange-400 { --tw-gradient-to: #8b5cf6 !important; }
 
 .theme-app-bg {
   background-color: var(--theme-bg);
