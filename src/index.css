@@ -2,6 +2,92 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root,
+[data-theme="amber"] {
+  --theme-bg: #fffbeb;
+  --theme-accent: #f59e0b;
+  --theme-accent-hover: #d97706;
+  --theme-hero-from: #f59e0b;
+  --theme-hero-via: #fb923c;
+  --theme-hero-to: #d97706;
+  --theme-banner-bg: rgba(254, 243, 199, 0.65);
+  --theme-banner-border: rgba(253, 230, 138, 0.7);
+}
+
+[data-theme="sakura"] {
+  --theme-bg: #fff1f2;
+  --theme-accent: #f43f5e;
+  --theme-accent-hover: #e11d48;
+  --theme-hero-from: #f43f5e;
+  --theme-hero-via: #ec4899;
+  --theme-hero-to: #e11d48;
+  --theme-banner-bg: rgba(255, 228, 230, 0.7);
+  --theme-banner-border: rgba(254, 205, 211, 0.8);
+}
+
+[data-theme="matcha"] {
+  --theme-bg: #ecfdf5;
+  --theme-accent: #10b981;
+  --theme-accent-hover: #059669;
+  --theme-hero-from: #10b981;
+  --theme-hero-via: #14b8a6;
+  --theme-hero-to: #059669;
+  --theme-banner-bg: rgba(209, 250, 229, 0.65);
+  --theme-banner-border: rgba(167, 243, 208, 0.8);
+}
+
+[data-theme="ocean"] {
+  --theme-bg: #f0f9ff;
+  --theme-accent: #0ea5e9;
+  --theme-accent-hover: #0284c7;
+  --theme-hero-from: #0ea5e9;
+  --theme-hero-via: #6366f1;
+  --theme-hero-to: #0284c7;
+  --theme-banner-bg: rgba(224, 242, 254, 0.7);
+  --theme-banner-border: rgba(186, 230, 253, 0.8);
+}
+
+[data-theme="midnight"] {
+  --theme-bg: #0f172a;
+  --theme-accent: #8b5cf6;
+  --theme-accent-hover: #7c3aed;
+  --theme-hero-from: #6366f1;
+  --theme-hero-via: #8b5cf6;
+  --theme-hero-to: #4f46e5;
+  --theme-banner-bg: rgba(30, 41, 59, 0.85);
+  --theme-banner-border: rgba(51, 65, 85, 0.9);
+}
+
+.theme-app-bg {
+  background-color: var(--theme-bg);
+}
+
+.dark .theme-app-bg {
+  background-color: #0f172a;
+}
+
+.theme-hero-gradient {
+  background-image: linear-gradient(135deg, var(--theme-hero-from), var(--theme-hero-via), var(--theme-hero-to));
+}
+
+.theme-sub-banner {
+  background-color: var(--theme-banner-bg);
+  border-color: var(--theme-banner-border);
+}
+
+.dark .theme-sub-banner {
+  background-color: rgba(30, 41, 59, 0.8);
+  border-color: rgba(51, 65, 85, 0.8);
+}
+
+.theme-accent-bg {
+  background-color: var(--theme-accent);
+}
+
+.theme-accent-bg:hover {
+  background-color: var(--theme-accent-hover);
+}
+
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;

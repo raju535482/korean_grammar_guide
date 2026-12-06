@@ -3,6 +3,7 @@ import {
   SectionId,
   UserProgress,
   ExamResultRecord,
+  ThemeId,
 } from './types';
 import { STAGES, SECTIONS_DATA } from './data/curriculum';
 import {
@@ -30,6 +31,7 @@ import {
   Sun,
   ChevronDown,
   ChevronUp,
+  Palette,
 } from 'lucide-react';
 
 export const App: React.FC = () => {
@@ -38,10 +40,20 @@ export const App: React.FC = () => {
   const [activeSectionId, setActiveSectionId] = useState<SectionId | null>(null);
   const [currentView, setCurrentView] = useState<'curriculum' | 'exam-center'>('curriculum');
   const [collapsedStages, setCollapsedStages] = useState<Record<string, boolean>>({});
+  const [showThemeMenu, setShowThemeMenu] = useState(false);
 
-  // Sync progress & dark mode class
+  const THEMES: { id: ThemeId; name: string; swatch: string; desc: string }[] = [
+    { id: 'amber', name: 'Honey & Sun', swatch: 'bg-amber-500', desc: 'Warm & playful' },
+    { id: 'sakura', name: 'Seoul Blossom', swatch: 'bg-rose-500', desc: 'Soft cherry pink' },
+    { id: 'matcha', name: 'Matcha Garden', swatch: 'bg-emerald-500', desc: 'Fresh sage & mint' },
+    { id: 'ocean', name: 'Jeju Ocean', swatch: 'bg-sky-500', desc: 'Breezy sky blue' },
+    { id: 'midnight', name: 'Midnight Neon', swatch: 'bg-violet-500', desc: 'Deep slate & violet' },
+  ];
+
+  // Sync progress, dark mode & theme attribute
   useEffect(() => {
     saveProgress(progress);
+    document.documentElement.setAttribute('data-theme', progress.theme || 'amber');
     if (progress.darkMode) {
       document.documentElement.classList.add('dark');
     } else {
@@ -92,6 +104,15 @@ export const App: React.FC = () => {
     });
   };
 
+  const selectTheme = (themeId: ThemeId) => {
+    setProgress({
+      ...progress,
+      theme: themeId,
+      darkMode: themeId === 'midnight' ? true : false,
+    });
+    setShowThemeMenu(false);
+  };
+
   const handleTrackMissedExercises = (missedIds: string[], clearedIds: string[]) => {
     const currentMissed = new Set(progress.missedExerciseIds || []);
     missedIds.forEach((id) => currentMissed.add(id));
@@ -107,7 +128,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-amber-50/40 dark:bg-slate-900 text-stone-800 dark:text-slate-100 w-full overflow-x-hidden transition-colors">
+    <div className="min-h-screen flex flex-col theme-app-bg text-stone-800 dark:text-slate-100 w-full overflow-x-hidden transition-colors">
       {/* 1. TOP GLOBAL NAVIGATION HEADER */}
       <header className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-amber-200/60 dark:border-slate-800 shadow-xs w-full">
         <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
@@ -119,7 +140,7 @@ export const App: React.FC = () => {
             }}
             className="flex items-center gap-2 sm:gap-2.5 cursor-pointer group shrink-0"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-black text-lg sm:text-xl shadow-xs group-hover:scale-105 transition-transform shrink-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl theme-accent-bg text-white flex items-center justify-center font-black text-lg sm:text-xl shadow-xs group-hover:scale-105 transition-transform shrink-0">
               한
             </div>
             <div>
@@ -191,6 +212,42 @@ export const App: React.FC = () => {
               <span>{progress.audioSpeed}x</span>
             </button>
 
+            {/* Theme Picker Dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setShowThemeMenu(!showThemeMenu)}
+                title="Change Color Theme"
+                className="p-1.5 sm:p-2 rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-stone-50 dark:hover:bg-slate-700 text-stone-700 dark:text-slate-200 cursor-pointer transition-all shrink-0 flex items-center gap-1"
+              >
+                <Palette className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </button>
+
+              {showThemeMenu && (
+                <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white dark:bg-slate-800 border-2 border-stone-200 dark:border-slate-700 shadow-xl p-2 z-50 space-y-1">
+                  <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                    Choose Color Theme
+                  </div>
+                  {THEMES.map((t) => (
+                    <button
+                      key={t.id}
+                      onClick={() => selectTheme(t.id)}
+                      className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs transition-all cursor-pointer ${
+                        progress.theme === t.id
+                          ? 'bg-stone-100 dark:bg-slate-700 font-bold text-stone-900 dark:text-white'
+                          : 'hover:bg-stone-50 dark:hover:bg-slate-700/60 text-stone-700 dark:text-slate-300'
+                      }`}
+                    >
+                      <span className={`w-4 h-4 rounded-full shrink-0 ${t.swatch} ring-2 ring-white dark:ring-slate-800 shadow-xs`} />
+                      <div className="min-w-0">
+                        <div className="truncate">{t.name}</div>
+                        <div className="text-[10px] text-stone-400 truncate">{t.desc}</div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {/* Dark Mode Toggle */}
             <button
               onClick={toggleDarkMode}
@@ -204,7 +261,7 @@ export const App: React.FC = () => {
       </header>
 
       {/* 2. SUB-BANNER / PROGRESS BAR */}
-      <div className="bg-amber-100/60 border-b border-amber-200/60 py-2.5 sm:py-3 w-full">
+      <div className="theme-sub-banner border-b py-2.5 sm:py-3 w-full">
         <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2.5 text-xs">
           <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
             <span className="font-bold text-amber-950 flex items-center gap-1.5 shrink-0">
@@ -268,7 +325,7 @@ export const App: React.FC = () => {
         {!activeSectionId && currentView === 'curriculum' && (
           <div className="space-y-6 sm:space-y-8 lg:space-y-10 w-full">
             {/* Hero Welcome Box */}
-            <div className="bg-gradient-to-br from-amber-500 via-orange-400 to-amber-600 rounded-3xl p-5 sm:p-8 lg:p-10 text-white shadow-md relative overflow-hidden w-full">
+            <div className="theme-hero-gradient rounded-3xl p-5 sm:p-8 lg:p-10 text-white shadow-md relative overflow-hidden w-full">
               <div className="relative z-10 max-w-3xl space-y-3">
                 <span className="inline-block px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-white/20 backdrop-blur-xs">
                   Natural Language Immersion

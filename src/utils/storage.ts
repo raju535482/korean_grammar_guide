@@ -7,6 +7,7 @@ export const DEFAULT_PROGRESS: UserProgress = {
   showRomanization: true,
   audioSpeed: 1.0,
   darkMode: false,
+  theme: 'amber',
   missedExerciseIds: [],
   customNotes: {},
   examHistory: [],

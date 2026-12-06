@@ -117,11 +117,14 @@ export interface SectionContent {
   exercises: PracticeExercise[];
 }
 
+export type ThemeId = 'amber' | 'sakura' | 'matcha' | 'ocean' | 'midnight';
+
 export interface UserProgress {
   completedSections: SectionId[];
   showRomanization: boolean;
   audioSpeed: 1.0 | 0.7;
   darkMode: boolean;
+  theme: ThemeId;
   missedExerciseIds: string[];
   customNotes: Record<string, string>; // sectionId -> note
   examHistory: ExamResultRecord[];
