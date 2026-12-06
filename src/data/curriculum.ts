@@ -59,7 +59,7 @@ export const STAGES: Stage[] = [
     description: 'Speak with true cultural grace using -(으)시- honorifics, share stories with indirect quotes (-다고 하다), and sound natural with -(으)ㄴ 것 같다.',
     accentColor: 'rose',
     icon: 'Crown',
-    sectionIds: ['honorifics-and-respect', 'indirect-quotes-nuance'],
+    sectionIds: ['honorifics-and-respect', 'indirect-quotes-nuance', 'jeju-dialect-slang'],
   },
 ];
 
@@ -2118,6 +2118,134 @@ export const SECTIONS_DATA: Record<string, SectionContent> = {
         targetRomanization: 'jo-eun geot gat-a-yo',
         targetEnglish: 'I think it\'s good',
         explanation: 'Say "jo-eun geot gat-ah-yo" smoothly!'
+      }
+    ]
+  },
+
+  'jeju-dialect-slang': {
+    id: 'jeju-dialect-slang',
+    stageId: 'stage-6',
+    title: 'Jeju Island Dialect & Slang (제주어)',
+    koreanTitle: '제주 사투리와 슬랭 (Jeju-eo)',
+    icon: 'Palmtree',
+    estimatedMinutes: 15,
+    fiveYearOldSummary: 'Jeju Island has its own magical island language! It keeps ancient Korean sounds alive and turns everyday greetings into warm, cozy island songs.',
+    detailedGuide: [
+      'Jeju-eo (제주어) is so unique that UNESCO recognizes it as an endangered regional language—full of warm, friendly endings like "-수다" and "-옵서예".',
+      'Instead of "어서 오세요" (Welcome), Jeju locals greet you with "혼저 옵서예!" (hon-jeo op-seo-ye).',
+      'Instead of "수고했어요" (You worked hard), Jeju uses the famous heartfelt phrase "폭삭 속았수다!" (pok-sak sog-ass-su-da).'
+    ],
+    vocab: [
+      { id: 'jj-honjeo', korean: '혼저 옵서예', romanization: 'hon-jeo op-seo-ye', english: 'Welcome! (Standard: 어서 오세요)', emoji: '🍊', audioText: '혼저 옵서예', tips: 'You will see this on signs all over Jeju Airport!', category: 'Greeting' },
+      { id: 'jj-gomapsuda', korean: '고맙수다', romanization: 'go-map-su-da', english: 'Thank you! (Standard: 감사합니다)', emoji: '🙏', audioText: '고맙수다', tips: 'Polite Jeju ending "-수다" sounds warm and friendly.', category: 'Greeting' },
+      { id: 'jj-poksak', korean: '폭삭 속았수다', romanization: 'pok-sak sog-ass-su-da', english: 'You worked so hard! (Standard: 정말 수고했어요)', emoji: '💪', audioText: '폭삭 속았수다', tips: 'Does NOT mean "tricked"! In Jeju, 속다 means to work hard.', category: 'Slang / Idiom' },
+      { id: 'jj-mendorang', korean: '멘도롱 또똣', romanization: 'men-do-rong tto-tteot', english: 'Warm and cozy (Standard: 따뜻하다)', emoji: '☕', audioText: '멘도롱 또똣', tips: 'Describes warm soup, a sunny breeze, or a cozy cafe.', category: 'Adjective' },
+      { id: 'jj-nolmeong', korean: '놀멍 쉬멍', romanization: 'nol-meong swi-meong', english: 'Taking it easy / Play & rest (Standard: 놀면서 쉬면서)', emoji: '🌊', audioText: '놀멍 쉬멍', tips: 'The ultimate Jeju island life motto!', category: 'Slang / Idiom' },
+      { id: 'jj-samchun', korean: '삼춘', romanization: 'sam-chun', english: 'Friendly neighbor / Elder (Standard: 아저씨/아줌마)', emoji: '🧑‍🌾', audioText: '삼춘', tips: 'On Jeju, everyone in the village is family—call any elder 삼춘!', category: 'People' },
+      { id: 'jj-hayeong', korean: '하영', romanization: 'ha-yeong', english: 'A lot / Very much (Standard: 많이)', emoji: '✨', audioText: '하영', tips: '하영 먹어요 = Eat a lot!', category: 'Adverb' },
+      { id: 'jj-musa', korean: '무사', romanization: 'mu-sa', english: 'Why? (Standard: 왜?)', emoji: '❓', audioText: '무사', tips: 'Short and punchy Jeju question word.', category: 'Question' }
+    ],
+    sentences: [
+      {
+        id: 's-jj-1',
+        korean: '삼춘, 귤 하영 먹어수꽈?',
+        romanization: 'sam-chun, gyul ha-yeong meog-eo-su-kkwa?',
+        english: 'Neighbor, did you eat lots of tangerines?',
+        literalBreakdown: [
+          { korean: '삼춘', romanization: 'sam-chun', literal: 'friendly elder', partOfSpeech: 'noun' },
+          { korean: '귤', romanization: 'gyul', literal: 'tangerine', partOfSpeech: 'object' },
+          { korean: '하영', romanization: 'ha-yeong', literal: 'a lot', partOfSpeech: 'other' },
+          { korean: '먹어수꽈', romanization: 'meog-eo-su-kkwa', literal: 'did you eat? [Jeju]', partOfSpeech: 'verb' }
+        ],
+        explanation: 'Jeju is famous for sweet tangerines (귤)! Notice how "-수꽈?" turns a statement into a polite Jeju question.'
+      }
+    ],
+    grammarCards: [
+      {
+        id: 'g-jeju-endings',
+        title: 'Jeju vs. Standard Seoul Korean',
+        badge: 'Island Dialect',
+        kidSummary: 'Seoul says "-요" or "-습니다". Jeju Island swaps those for cozy "-수다" (statements) and "-수꽈?" (questions)!',
+        ruleExplanation: 'Many Jeju phrases preserve Middle Korean vocabulary. Watch out for "false friends" like 속았수다 (worked hard in Jeju vs. was tricked in Seoul) and 감저 (sweet potato in Jeju vs. potato in Seoul).',
+        dos: [
+          { korean: '고맙수다', romanization: 'go-map-su-da', english: 'Thank you (Jeju polite)', why: 'Uses warm -수다 ending' },
+          { korean: '놀멍 쉬멍 걸어갑서', romanization: 'nol-meong swi-meong geor-eo-gap-seo', english: 'Walk slowly, playing and resting', why: 'Authentic Jeju island vibe' }
+        ],
+        donts: [
+          { korean: 'Assuming 속았수다 = "I got scammed!"', romanization: '-', wrongEnglish: 'Misunderstanding Jeju elders', explanation: 'In Jeju, 폭삭 속았수다 is one of the warmest compliments for hard work!' }
+        ]
+      }
+    ],
+    story: {
+      id: 'st-jeju-market',
+      title: 'At the Jeju Tangerine Market',
+      koreanTitle: '제주 시장에서 (At Jeju Market)',
+      context: 'Visiting a friendly tangerine stall in Seogwipo.',
+      turns: [
+        {
+          speaker: 'Halmeoni',
+          speakerEmoji: '👵',
+          korean: '혼저 옵서예! 귤 하영 먹어봅서.',
+          romanization: 'hon-jeo op-seo-ye! gyul ha-yeong meog-eo-bop-seo.',
+          english: 'Welcome! Try eating lots of tangerines.',
+          literal: 'Welcome! Tangerine a-lot try-eating.',
+          breakdown: [
+            { korean: '혼저 옵서예', romanization: 'hon-jeo op-seo-ye', literal: 'welcome [Jeju]', partOfSpeech: 'verb' },
+            { korean: '귤', romanization: 'gyul', literal: 'tangerine', partOfSpeech: 'object' },
+            { korean: '하영', romanization: 'ha-yeong', literal: 'a lot', partOfSpeech: 'other' },
+            { korean: '먹어봅서', romanization: 'meog-eo-bop-seo', literal: 'try eating [Jeju]', partOfSpeech: 'verb' }
+          ]
+        },
+        {
+          speaker: 'Traveler',
+          speakerEmoji: '🎒',
+          korean: '삼춘, 고맙수다! 정말 맛있어요.',
+          romanization: 'sam-chun, go-map-su-da! jeong-mal mas-iss-eo-yo.',
+          english: 'Thank you! They are really delicious.',
+          literal: 'Elder, thank-you [Jeju]! Really delicious.',
+          breakdown: [
+            { korean: '삼춘', romanization: 'sam-chun', literal: 'friendly elder', partOfSpeech: 'noun' },
+            { korean: '고맙수다', romanization: 'go-map-su-da', literal: 'thank you [Jeju]', partOfSpeech: 'verb' },
+            { korean: '정말', romanization: 'jeong-mal', literal: 'really', partOfSpeech: 'other' },
+            { korean: '맛있어요', romanization: 'mas-iss-eo-yo', literal: 'is delicious', partOfSpeech: 'adjective' }
+          ]
+        }
+      ]
+    },
+    exercises: [
+      {
+        id: 'ex-jj-1',
+        type: 'listen-select',
+        sectionId: 'jeju-dialect-slang',
+        prompt: 'Listen and select the Jeju greeting meaning "Welcome!":',
+        audioTarget: '혼저 옵서예',
+        targetKorean: '혼저 옵서예',
+        targetEnglish: 'Welcome!',
+        options: ['고맙수다', '혼저 옵서예', '놀멍 쉬멍', '멘도롱 또똣'],
+        correctAnswer: '혼저 옵서예',
+        explanation: '혼저 옵서예 (hon-jeo op-seo-ye) means "Welcome!" in Jeju-eo.'
+      },
+      {
+        id: 'ex-jj-2',
+        type: 'listen-select',
+        sectionId: 'jeju-dialect-slang',
+        prompt: 'What does "폭삭 속았수다" mean in Jeju dialect?',
+        audioTarget: '폭삭 속았수다',
+        targetKorean: '폭삭 속았수다',
+        targetEnglish: 'You worked so hard!',
+        options: ['You worked so hard!', 'I got tricked!', 'Where are you going?', 'It is very cold!'],
+        correctAnswer: 'You worked so hard!',
+        explanation: 'In Jeju dialect, 폭삭 속았수다 means "You worked so hard / Thank you for your effort!"'
+      },
+      {
+        id: 'ex-jj-3',
+        type: 'speaking-test',
+        sectionId: 'jeju-dialect-slang',
+        prompt: 'Say "Thank you" in Jeju dialect (고맙수다):',
+        targetKorean: '고맙수다',
+        targetRomanization: 'go-map-su-da',
+        targetEnglish: 'Thank you! (Jeju)',
+        explanation: 'Say "go-map-su-da" warmly!'
       }
     ]
   }

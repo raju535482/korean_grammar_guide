@@ -14,7 +14,8 @@ export type SectionId =
   | 'connectors-and-reasons'
   | 'abilities-and-desires'
   | 'honorifics-and-respect'
-  | 'indirect-quotes-nuance';
+  | 'indirect-quotes-nuance'
+  | 'jeju-dialect-slang';
 
 export type StageId = 'stage-1' | 'stage-2' | 'stage-3' | 'stage-4' | 'stage-5' | 'stage-6';
 
