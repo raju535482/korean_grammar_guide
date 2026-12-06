@@ -26,6 +26,10 @@ import {
   ArrowRight,
   Flame,
   GraduationCap,
+  Moon,
+  Sun,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 
 export const App: React.FC = () => {
@@ -33,10 +37,16 @@ export const App: React.FC = () => {
   const [progress, setProgress] = useState<UserProgress>(loadProgress());
   const [activeSectionId, setActiveSectionId] = useState<SectionId | null>(null);
   const [currentView, setCurrentView] = useState<'curriculum' | 'exam-center'>('curriculum');
+  const [collapsedStages, setCollapsedStages] = useState<Record<string, boolean>>({});
 
-  // Sync progress
+  // Sync progress & dark mode class
   useEffect(() => {
     saveProgress(progress);
+    if (progress.darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
   }, [progress]);
 
   // Overall calculations
@@ -75,10 +85,31 @@ export const App: React.FC = () => {
     setProgress(updated);
   };
 
+  const toggleDarkMode = () => {
+    setProgress({
+      ...progress,
+      darkMode: !progress.darkMode,
+    });
+  };
+
+  const handleTrackMissedExercises = (missedIds: string[], clearedIds: string[]) => {
+    const currentMissed = new Set(progress.missedExerciseIds || []);
+    missedIds.forEach((id) => currentMissed.add(id));
+    clearedIds.forEach((id) => currentMissed.delete(id));
+    setProgress({
+      ...progress,
+      missedExerciseIds: Array.from(currentMissed),
+    });
+  };
+
+  const toggleStageCollapse = (stageId: string) => {
+    setCollapsedStages((prev) => ({ ...prev, [stageId]: !prev[stageId] }));
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-amber-50/40 text-stone-800 w-full overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-amber-50/40 dark:bg-slate-900 text-stone-800 dark:text-slate-100 w-full overflow-x-hidden transition-colors">
       {/* 1. TOP GLOBAL NAVIGATION HEADER */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-amber-200/60 shadow-xs w-full">
+      <header className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-amber-200/60 dark:border-slate-800 shadow-xs w-full">
         <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo & Immersion Brand */}
           <div
@@ -154,10 +185,19 @@ export const App: React.FC = () => {
             <button
               onClick={toggleSpeed}
               title={`Switch audio speed (Current: ${progress.audioSpeed}x)`}
-              className="px-2 sm:px-2.5 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs font-bold text-stone-700 flex items-center gap-1 cursor-pointer transition-all shrink-0"
+              className="px-2 sm:px-2.5 py-1.5 rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-stone-50 dark:hover:bg-slate-700 text-xs font-bold text-stone-700 dark:text-slate-200 flex items-center gap-1 cursor-pointer transition-all shrink-0"
             >
               {progress.audioSpeed === 1.0 ? <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Volume1 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-600" />}
               <span>{progress.audioSpeed}x</span>
+            </button>
+
+            {/* Dark Mode Toggle */}
+            <button
+              onClick={toggleDarkMode}
+              title={progress.darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="p-1.5 sm:p-2 rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-stone-50 dark:hover:bg-slate-700 text-stone-700 dark:text-amber-400 cursor-pointer transition-all shrink-0"
+            >
+              {progress.darkMode ? <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
             </button>
           </div>
         </div>
@@ -216,7 +256,9 @@ export const App: React.FC = () => {
         {!activeSectionId && currentView === 'exam-center' && (
           <ExamGenerator
             completedSectionIds={progress.completedSections}
+            missedExerciseIds={progress.missedExerciseIds || []}
             onSaveExamResult={handleSaveExamResult}
+            onTrackMissedExercises={handleTrackMissedExercises}
             showRomanization={progress.showRomanization}
             audioSpeed={progress.audioSpeed}
           />
@@ -270,36 +312,47 @@ export const App: React.FC = () => {
                   progress.completedSections.includes(id)
                 ).length;
 
+                const isCollapsed = Boolean(collapsedStages[stage.id]);
+
                 return (
                   <div
                     key={stage.id}
-                    className="bg-white rounded-3xl border-2 border-stone-200 p-4 sm:p-6 lg:p-8 shadow-xs space-y-4 sm:space-y-5 w-full"
+                    className="bg-white dark:bg-slate-800 rounded-3xl border-2 border-stone-200 dark:border-slate-700 p-4 sm:p-6 lg:p-8 shadow-xs space-y-4 sm:space-y-5 w-full"
                   >
-                    {/* Stage Header */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
+                    {/* Stage Header (Clickable to Collapse/Expand) */}
+                    <div
+                      onClick={() => toggleStageCollapse(stage.id)}
+                      className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 dark:border-slate-700 pb-4 cursor-pointer select-none"
+                    >
                       <div className="space-y-0.5 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-stone-100 text-stone-700">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-stone-100 dark:bg-slate-700 text-stone-700 dark:text-slate-200">
                             Stage {stage.stageNumber}
                           </span>
                           <span className="text-xs font-semibold text-stone-400">
                             {stageCompletedCount} / {stage.sectionIds.length} Mastered
                           </span>
                         </div>
-                        <h2 className="text-lg sm:text-xl lg:text-2xl font-black text-stone-900 tracking-tight mt-1 break-words">
+                        <h2 className="text-lg sm:text-xl lg:text-2xl font-black text-stone-900 dark:text-white tracking-tight mt-1 break-words">
                           {stage.title}
                         </h2>
-                        <p className="text-xs text-stone-500 break-words">{stage.description}</p>
+                        <p className="text-xs text-stone-500 dark:text-slate-400 break-words">{stage.description}</p>
                       </div>
 
-                      <div className="text-right shrink-0">
-                        <span className="font-extrabold text-sm text-stone-800">
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="font-extrabold text-sm text-stone-800 dark:text-slate-200">
                           {Math.round((stageCompletedCount / stage.sectionIds.length) * 100)}%
                         </span>
+                        {isCollapsed ? (
+                          <ChevronDown className="w-5 h-5 text-stone-400" />
+                        ) : (
+                          <ChevronUp className="w-5 h-5 text-stone-400" />
+                        )}
                       </div>
                     </div>
 
-                    {/* Lesson Cards Grid within this Stage: Responsive 1 col on mobile, 2 col on tablet/desktop, 3 col on large screens */}
+                    {/* Lesson Cards Grid within this Stage */}
+                    {!isCollapsed && (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
                       {stageSections.map((sec) => {
                         const isDone = progress.completedSections.includes(sec.id);
@@ -360,6 +413,7 @@ export const App: React.FC = () => {
                         );
                       })}
                     </div>
+                    )}
                   </div>
                 );
               })}

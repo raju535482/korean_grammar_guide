@@ -6,6 +6,8 @@ export const DEFAULT_PROGRESS: UserProgress = {
   completedSections: ['hangul-vowels'], // Default 1 completed so user sees immediate dashboard state & test generator works
   showRomanization: true,
   audioSpeed: 1.0,
+  darkMode: false,
+  missedExerciseIds: [],
   customNotes: {},
   examHistory: [],
 };

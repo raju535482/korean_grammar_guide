@@ -14,14 +14,18 @@ import confetti from 'canvas-confetti';
 
 interface ExamGeneratorProps {
   completedSectionIds: SectionId[];
+  missedExerciseIds?: string[];
   onSaveExamResult: (result: ExamResultRecord) => void;
+  onTrackMissedExercises?: (missedIds: string[], clearedIds: string[]) => void;
   showRomanization?: boolean;
   audioSpeed?: 1.0 | 0.7;
 }
 
 export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
   completedSectionIds,
+  missedExerciseIds = [],
   onSaveExamResult,
+  onTrackMissedExercises,
   showRomanization = true,
   audioSpeed = 1.0,
 }) => {
@@ -106,16 +110,31 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
       },
     ];
     setAnswersRecord(newRecord);
+  };
 
+  const handleNextQuestion = () => {
     if (currentIndex + 1 < examQuestions.length) {
-      setTimeout(() => {
-        setCurrentIndex((prev) => prev + 1);
-      }, 900);
+      setCurrentIndex((prev) => prev + 1);
     } else {
-      setTimeout(() => {
-        finishExam(newRecord);
-      }, 900);
+      finishExam(answersRecord);
     }
+  };
+
+  const handleStartWeakSpotExam = () => {
+    const pool: PracticeExercise[] = [];
+    Object.values(SECTIONS_DATA).forEach((sec) => {
+      sec.exercises.forEach((ex) => {
+        if (missedExerciseIds.includes(ex.id)) {
+          pool.push(ex);
+        }
+      });
+    });
+    if (pool.length === 0) return;
+    setExamQuestions(pool);
+    setCurrentIndex(0);
+    setAnswersRecord([]);
+    setIsExamCompleted(false);
+    setExamActive(true);
   };
 
   const finishExam = (record: { question: PracticeExercise; isCorrect: boolean }[]) => {
@@ -156,6 +175,11 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
     };
 
     onSaveExamResult(resultRecord);
+    if (onTrackMissedExercises) {
+      const missedIds = record.filter((r) => !r.isCorrect).map((r) => r.question.id);
+      const clearedIds = record.filter((r) => r.isCorrect).map((r) => r.question.id);
+      onTrackMissedExercises(missedIds, clearedIds);
+    }
   };
 
   const handleRetake = () => {
@@ -291,7 +315,18 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
           </div>
 
           {/* Launch Button */}
-          <div className="pt-4 border-t border-stone-100 flex justify-end">
+          <div className="pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+            {missedExerciseIds.length > 0 ? (
+              <button
+                type="button"
+                onClick={handleStartWeakSpotExam}
+                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-rose-50 border-2 border-rose-300 hover:bg-rose-100 text-rose-800 font-extrabold text-sm transition-all cursor-pointer flex items-center justify-center gap-2"
+              >
+                <span>🎯 Review Weak Spots ({missedExerciseIds.length} Missed)</span>
+              </button>
+            ) : (
+              <div />
+            )}
             <button
               onClick={handleStartExam}
               disabled={selectedSections.length === 0}
@@ -335,6 +370,8 @@ export const ExamGenerator: React.FC<ExamGeneratorProps> = ({
             key={currentIndex}
             exercise={examQuestions[currentIndex]}
             onComplete={handleExerciseResult}
+            onNext={handleNextQuestion}
+            nextLabel={currentIndex + 1 < examQuestions.length ? 'Next Question' : 'Finish & View Score'}
             showRomanization={showRomanization}
             audioSpeed={audioSpeed}
           />

@@ -1,7 +1,25 @@
 // Web Speech API wrapper for Text-to-Speech & Speech-to-Text in Korean (ko-KR)
 
+let cachedVoices: SpeechSynthesisVoice[] = [];
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  const loadVoices = () => {
+    cachedVoices = window.speechSynthesis.getVoices();
+  };
+  loadVoices();
+  if (window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+}
+
+export function hasKoreanVoice(): boolean {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
+  const voices = cachedVoices.length > 0 ? cachedVoices : window.speechSynthesis.getVoices();
+  return voices.some((v) => v.lang.startsWith('ko') || v.lang === 'ko_KR');
+}
+
 export function speakKorean(text: string, rate: number = 1.0): Promise<void> {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve) => {
     if (!('speechSynthesis' in window)) {
       console.warn('SpeechSynthesis is not supported in this browser.');
       resolve();
@@ -15,8 +33,7 @@ export function speakKorean(text: string, rate: number = 1.0): Promise<void> {
     utterance.lang = 'ko-KR';
     utterance.rate = rate; // 1.0 normal or 0.7 slow
 
-    // Try finding a native ko-KR voice if available
-    const voices = window.speechSynthesis.getVoices();
+    const voices = cachedVoices.length > 0 ? cachedVoices : window.speechSynthesis.getVoices();
     const koreanVoice = voices.find((v) => v.lang.startsWith('ko') || v.lang === 'ko_KR');
     if (koreanVoice) {
       utterance.voice = koreanVoice;

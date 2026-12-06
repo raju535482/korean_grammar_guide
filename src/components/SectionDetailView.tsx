@@ -6,6 +6,8 @@ import { GrammarRuleCard } from './GrammarRuleCard';
 import { ReadingDialogueViewer } from './ReadingDialogueViewer';
 import { ExerciseCard } from './ExerciseCard';
 import { HangulCanvas } from './HangulCanvas';
+import { SyllableBuilder } from './SyllableBuilder';
+import { MatchingPairsGame } from './MatchingPairsGame';
 import {
   CheckCircle2,
   Clock,
@@ -156,6 +158,11 @@ export const SectionDetailView: React.FC<SectionDetailViewProps> = ({
               ))}
             </ul>
           </div>
+
+          {/* Interactive LEGO Syllable Builder for Stage 1 */}
+          {section.id === 'syllable-blocks' && (
+            <SyllableBuilder audioSpeed={audioSpeed} />
+          )}
 
           {/* Vocabulary Cards Grid */}
           <div className="space-y-4">
@@ -312,6 +319,9 @@ export const SectionDetailView: React.FC<SectionDetailViewProps> = ({
               />
             ))}
           </div>
+
+          {/* Matching Pairs Mini-Game */}
+          <MatchingPairsGame vocab={section.vocab} audioSpeed={audioSpeed} />
         </div>
       )}
 

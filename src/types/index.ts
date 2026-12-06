@@ -121,6 +121,8 @@ export interface UserProgress {
   completedSections: SectionId[];
   showRomanization: boolean;
   audioSpeed: 1.0 | 0.7;
+  darkMode: boolean;
+  missedExerciseIds: string[];
   customNotes: Record<string, string>; // sectionId -> note
   examHistory: ExamResultRecord[];
 }
